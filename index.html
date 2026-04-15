@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mummí - Cơm ức gà</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #fef7e6;
+            color: #2d2a24;
+            padding: 20px 16px 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .brand {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .brand h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand p {
+            color: #b45f2b;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* Card chung */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            border-left: 5px solid #e67e22;
+            padding-left: 14px;
+            margin-bottom: 16px;
+            color: #2c3e2f;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 12px 0 6px;
+        }
+
+        .price-base {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #e67e22;
+            margin: 8px 0;
+        }
+
+        .topping-group {
+            background: #fff6ed;
+            padding: 14px;
+            border-radius: 20px;
+            margin: 16px 0;
+        }
+
+        .topping-group label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #e67e22;
+        }
+
+        .combo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0 10px;
+        }
+
+        .combo-item {
+            flex: 1;
+            min-width: 150px;
+            background: #fff1e2;
+            border-radius: 24px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .combo-item.active {
+            border-color: #e67e22;
+            background: #fff0e0;
+            box-shadow: 0 6px 14px rgba(230, 126, 34, 0.2);
+        }
+
+        .combo-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .combo-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #d35400;
+            margin: 8px 0;
+        }
+
+        .total-area {
+            background: #2d2a24;
+            color: #ffeedd;
+            border-radius: 60px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .total-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #f39c12;
+        }
+
+        .btn-zalo {
+            background: #0068ff;
+            background: linear-gradient(95deg, #0068ff, #2c7eff);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 104, 255, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .btn-zalo:active {
+            transform: scale(0.97);
+        }
+
+        .voucher-note {
+            background: #e9f5e9;
+            border-radius: 20px;
+            padding: 14px 18px;
+            font-size: 0.9rem;
+            border-left: 4px solid #2ecc71;
+            margin: 16px 0;
+        }
+
+        .reset-combo-btn {
+            background: #e0d6c8;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            width: fit-content;
+            transition: 0.2s;
+        }
+
+        .reset-combo-btn:active {
+            background: #d0c4b2;
+        }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e2f;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            z-index: 999;
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        .note-sm {
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        hr {
+            margin: 12px 0;
+            border-color: #f0e0ce;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="brand">
+            <h1>Mummí</h1>
+            <p>🍗 MÓN ĂN HÔM NAY 🍚</p>
+        </div>
+
+        <!-- Món cơ bản + topping -->
+        <div class="card">
+            <h2>🔥 Cơm ức gà cơ bản</h2>
+            <div class="product-title">150g ức gà + cơm + rau + 1 sốt (tùy chọn)</div>
+            <div class="price-base">35.000₫</div>
+            <div class="topping-group">
+                <p style="font-weight:600; margin-bottom:8px;">➕ Thêm topping:</p>
+                <label>
+                    <input type="radio" name="eggOption" value="0" checked> Không thêm trứng
+                </label>
+                <label>
+                    <input type="radio" name="eggOption" value="5000"> +1 trứng (+5.000đ)
+                </label>
+                <label>
+                    <input type="radio" name="eggOption" value="8000"> +2 trứng (+8.000đ)
+                </label>
+                <label>
+                    <input type="checkbox" id="extraChickenCheckbox"> +100g ức gà (+12.000đ)
+                </label>
+            </div>
+            <div class="note-sm">* Sốt mắm tối / chua cay - nhập chú thích khi đặt</div>
+        </div>
+
+        <!-- Combo gợi ý (đã cập nhật giá và thành phần) -->
+        <div class="card">
+            <h2>🍱 COMBO GỢI Ý</h2>
+            <div class="combo-grid" id="comboContainer">
+                <div class="combo-item" data-combo-name="Combo no vừa" data-combo-price="40000"
+                    data-combo-desc="Cơm + 150g gà + 1 sốt + 1 trứng">
+                    <div class="combo-name">Combo no vừa</div>
+                    <div>Cơm + 150g gà + 1 sốt + 1 trứng</div>
+                    <div class="combo-price">40.000₫</div>
+                    <div>🥗 bấm chọn</div>
+                </div>
+                <div class="combo-item" data-combo-name="Combo đủ chất" data-combo-price="43000"
+                    data-combo-desc="Cơm + 150g gà + 1 sốt + 2 trứng">
+                    <div class="combo-name">Combo đủ chất</div>
+                    <div>Cơm + 150g gà + 1 sốt + 2 trứng</div>
+                    <div class="combo-price">43.000₫</div>
+                    <div>🥗 bấm chọn</div>
+                </div>
+                <div class="combo-item" data-combo-name="Combo gym" data-combo-price="45000"
+                    data-combo-desc="Cơm + 250g gà + 1 sốt">
+                    <div class="combo-name">Combo gym</div>
+                    <div>Cơm + 250g gà + 1 sốt</div>
+                    <div class="combo-price">45.000₫</div>
+                    <div>🥗 bấm chọn</div>
+                </div>
+            </div>
+            <button class="reset-combo-btn" id="resetComboBtn">✖️ Bỏ combo / đặt món cơ bản</button>
+            <div class="note-sm" style="margin-top:12px;">Chọn combo sẽ tự động cập nhật tổng (không cộng thêm topping
+                bên trên)</div>
+        </div>
+
+        <!-- Tổng thanh toán -->
+        <div class="total-area">
+            <span class="total-label">💰 Tổng thanh toán</span>
+            <span class="total-price" id="totalPriceSpan">35.000₫</span>
+        </div>
+
+        <!-- Nút đặt Zalo -->
+        <button class="btn-zalo" id="orderViaZaloBtn">
+            📲 ĐẶT QUA ZALO ➤
+        </button>
+
+        <!-- Voucher -->
+        <div class="voucher-note">
+            🎟️ <strong>VOUCHER ĐẶC BIỆT</strong><br>
+            • Giới thiệu bạn mới mua hàng – được giảm 5% cho đơn tiếp theo!<br>
+            • Mỗi lần giới thiệu thành công, bạn nhận 1 voucher 5k.<br>
+            ✅ <em>Voucher 5k sẽ được tặng SAU KHI chủ shop xác nhận đơn hàng qua Zalo.</em>
+        </div>
+        <div class="note-sm">
+            📌 Khi nhấn "ĐẶT QUA ZALO" → nội dung đơn hàng sẽ được sao chép + mở Zalo của shop.<br>
+            Bạn chỉ cần dán tin nhắn và gửi, shop sẽ xác nhận & gửi voucher.
+        </div>
+    </div>
+    <div id="copyToast" class="copy-toast">📋 Đã sao chép đơn hàng! Mở Zalo và dán tin nhắn nhé</div>
+
+    <script>
+        // ================== THAY SỐ ZALO CỦA BẠN ==================
+        const SHOP_ZALO = "0383781931";   // 👈 NHẬP ĐÚNG SỐ ĐIỆN THOẠI ZALO
+        // =========================================================
+
+        // Giá gốc món cơ bản
+        const BASE_PRICE = 35000;
+        const EXTRA_CHICKEN_PRICE = 12000;
+
+        // DOM elements
+        const eggRadios = document.querySelectorAll('input[name="eggOption"]');
+        const extraChickenCheck = document.getElementById('extraChickenCheckbox');
+        const totalSpan = document.getElementById('totalPriceSpan');
+        const comboItems = document.querySelectorAll('.combo-item');
+        const resetComboBtn = document.getElementById('resetComboBtn');
+
+        // State
+        let selectedCombo = null;        // { name, price, desc }
+        let currentEggPrice = 0;         // 0, 5000, 8000
+        let isExtraChicken = false;
+
+        // Format tiền
+        function formatVND(price) {
+            return price.toLocaleString('vi-VN') + '₫';
+        }
+
+        // Tính tổng dựa trên trạng thái hiện tại
+        function computeTotal() {
+            if (selectedCombo !== null) {
+                return selectedCombo.price;
+            } else {
+                let total = BASE_PRICE + currentEggPrice;
+                if (isExtraChicken) total += EXTRA_CHICKEN_PRICE;
+                return total;
+            }
+        }
+
+        // Cập nhật giao diện tổng tiền và active combo
+        function updateTotalUI() {
+            const total = computeTotal();
+            totalSpan.innerText = formatVND(total);
+            // Highlight combo đang chọn
+            comboItems.forEach(item => {
+                const priceAttr = parseInt(item.getAttribute('data-combo-price'));
+                if (selectedCombo && selectedCombo.price === priceAttr) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Bỏ combo (quay về món cơ bản)
+        function deselectCombo() {
+            if (selectedCombo !== null) {
+                selectedCombo = null;
+                updateTotalUI();
+            }
+        }
+
+        // Chọn combo
+        function selectCombo(comboName, comboPrice, comboDesc) {
+            selectedCombo = { name: comboName, price: comboPrice, desc: comboDesc };
+            updateTotalUI();
+        }
+
+        // Lấy nội dung đơn hàng chi tiết để gửi Zalo
+        function getOrderDetails() {
+            let details = "";
+            if (selectedCombo !== null) {
+                details = `🍱 ${selectedCombo.name}\n`;
+                details += `   ${selectedCombo.desc}\n`;
+                details += `💰 Giá: ${formatVND(selectedCombo.price)}\n`;
+            } else {
+                details = `🍗 Cơm ức gà cơ bản (150g gà + cơm + rau + 1 sốt)\n`;
+                details += `   Giá gốc: ${formatVND(BASE_PRICE)}\n`;
+                let toppings = [];
+                if (currentEggPrice === 5000) toppings.push("+1 trứng (5k)");
+                else if (currentEggPrice === 8000) toppings.push("+2 trứng (8k)");
+                if (isExtraChicken) toppings.push("+100g ức gà (12k)");
+                if (toppings.length > 0) {
+                    details += `   ➕ Topping: ${toppings.join(', ')}\n`;
+                } else {
+                    details += `   ➕ Không thêm topping\n`;
+                }
+            }
+            const total = computeTotal();
+            details += `\n💵 TỔNG TIỀN: ${formatVND(total)}`;
+            details += `\n\n🎫 Voucher 5k sẽ được gửi sau khi shop xác nhận đơn hàng qua Zalo.`;
+            return details;
+        }
+
+        // Xử lý nút đặt qua Zalo
+        function handleOrderViaZalo() {
+            const orderText = getOrderDetails();
+            navigator.clipboard.writeText(orderText).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.style.opacity = '1';
+                setTimeout(() => { toast.style.opacity = '0'; }, 2500);
+                const zaloLink = `https://zalo.me/${SHOP_ZALO}`;
+                window.open(zaloLink, '_blank');
+            }).catch(() => {
+                alert("Không thể sao chép tự động, nhưng bạn có thể nhắn:\n" + orderText);
+                window.open(`https://zalo.me/${SHOP_ZALO}`, '_blank');
+            });
+        }
+
+        // Sự kiện topping: khi thay đổi thì tự động bỏ combo (nếu đang chọn)
+        function bindToppingEvents() {
+            const updateFromTopping = () => {
+                if (selectedCombo !== null) {
+                    deselectCombo();
+                }
+                // Lấy giá trứng
+                for (let radio of eggRadios) {
+                    if (radio.checked) {
+                        currentEggPrice = parseInt(radio.value);
+                        break;
+                    }
+                }
+                isExtraChicken = extraChickenCheck.checked;
+                updateTotalUI();
+            };
+
+            eggRadios.forEach(radio => radio.addEventListener('change', updateFromTopping));
+            extraChickenCheck.addEventListener('change', updateFromTopping);
+        }
+
+        // Sự kiện combo
+        function bindComboEvents() {
+            comboItems.forEach(combo => {
+                combo.addEventListener('click', () => {
+                    const name = combo.getAttribute('data-combo-name');
+                    const price = parseInt(combo.getAttribute('data-combo-price'));
+                    const desc = combo.getAttribute('data-combo-desc');
+                    selectCombo(name, price, desc);
+                });
+            });
+            resetComboBtn.addEventListener('click', () => {
+                deselectCombo();
+            });
+        }
+
+        // Khởi tạo
+        function init() {
+            // Giá trị mặc định
+            currentEggPrice = 0;
+            isExtraChicken = false;
+            selectedCombo = null;
+            document.querySelector('input[value="0"]').checked = true;
+            extraChickenCheck.checked = false;
+            updateTotalUI();
+
+            bindToppingEvents();
+            bindComboEvents();
+            document.getElementById('orderViaZaloBtn').addEventListener('click', handleOrderViaZalo);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
